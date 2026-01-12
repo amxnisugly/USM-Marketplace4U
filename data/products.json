@@ -86,7 +86,8 @@
     "imageHint": "",
     "sellerId": "avs5INwX7LRZKEzFQ1h2dsEXi923",
     "createdAt": "2025-11-22T08:35:55.479Z",
-    "id": "local_1763800555480_dejtfmnxl"
+    "id": "local_1763800555480_dejtfmnxl",
+    "sold": true
   },
   {
     "name": "Gaming Chair",
@@ -136,5 +137,57 @@
     "sellerId": "avs5INwX7LRZKEzFQ1h2dsEXi923",
     "createdAt": "2025-11-22T14:16:55.232Z",
     "id": "local_1763821015234_p4598wx81"
+  },
+  {
+    "name": "Iphone 11",
+    "description": "iphone 11 , black , brand new ",
+    "price": 1000,
+    "category": "Gadgets",
+    "condition": "Like New",
+    "imageUrl": "/products-images/1764151261035_iphone_11_img.jpg",
+    "imageHint": "",
+    "sellerId": "avs5INwX7LRZKEzFQ1h2dsEXi923",
+    "createdAt": "2025-11-26T10:01:01.290Z",
+    "id": "local_1764151261292_qq5piek8s",
+    "sold": true
+  },
+  {
+    "name": "Iphone 11",
+    "description": "Elevate your everyday with the exceptionally stylish iPhone, a masterpiece of modern design and unparalleled technology. Crafted for those who appreciate aesthetics as much as performance, this iPhone is a statement piece in your hand. Its ultra-sleek profile, precision-engineered frame, and premium materials seamlessly blend form and function, offering a luxurious feel and a striking visual appeal. The vibrant Super Retina XDR display extends edge-to-edge, showcasing your content with breathtaking clarity and color, all while being protected by Ceramic Shield for enhanced durability. Available in a curated palette of sophisticated colors, each finish is designed to complement your personal style, from classic elegance to contemporary chic. Beyond its stunning exterior, the iPhone packs a powerful punch, ensuring fluid performance, incredible photography capabilities, and intuitive user experience. Make a bold fashion statement and embrace the fusion of cutting-edge innovation and iconic style with the latest iPhone.",
+    "price": 1100,
+    "category": "Gadgets",
+    "condition": "Like New",
+    "imageUrl": "/products-images/1764152950687_iphone_11_img.jpg",
+    "imageHint": "",
+    "sellerId": "avs5INwX7LRZKEzFQ1h2dsEXi923",
+    "createdAt": "2025-11-26T10:29:11.040Z",
+    "id": "local_1764152951046_8oc4kyp8d",
+    "sold": true
+  },
+  {
+    "name": "Iphone 11",
+    "description": "Elevate your everyday with the exceptionally stylish iPhone, a masterpiece of modern design and cutting-edge technology. Crafted with precision, its sleek contours, premium materials, and vibrant finishes make a definitive statement wherever you go. Experience a perfect fusion of form and function, where every detail is meticulously engineered for an unparalleled aesthetic and a comfortable grip. Beyond its breathtaking exterior, this iPhone delivers powerful performance, an intuitive user experience, and a camera that captures life's moments with stunning clarity. Redefine sophistication and make a lasting impression with a device that's as beautiful as it is brilliant.",
+    "price": 1100,
+    "category": "Gadgets",
+    "condition": "Like New",
+    "imageUrl": "/products-images/1764153490026_iphone_11_img.jpg",
+    "imageHint": "",
+    "sellerId": "avs5INwX7LRZKEzFQ1h2dsEXi923",
+    "createdAt": "2025-11-26T10:38:10.588Z",
+    "id": "local_1764153490595_lh1mbka42",
+    "sold": true
+  },
+  {
+    "name": "Iphone 11",
+    "description": "Introducing the epitome of smartphone elegance: the Stylish iPhone. Crafted with meticulous attention to detail, this device seamlessly blends cutting-edge technology with breathtaking aesthetics. Its sleek, minimalist design, premium finishes, and vibrant display make it more than just a phone—it's a fashion statement. Experience unparalleled performance, a revolutionary camera system, and intuitive user interface, all encased in a body that feels as good as it looks. Choose from a palette of sophisticated colors and finishes that complement your personal style. Elevate your everyday with the Stylish iPhone – where innovation meets impeccable design.",
+    "price": 1100,
+    "category": "Gadgets",
+    "condition": "Like New",
+    "imageUrl": "/products-images/1764153922797_iphone_11_img.jpg",
+    "imageHint": "",
+    "sellerId": "avs5INwX7LRZKEzFQ1h2dsEXi923",
+    "createdAt": "2025-11-26T10:45:23.248Z",
+    "id": "local_1764153923256_0f9fa1ymj",
+    "sold": true
   }
 ]
