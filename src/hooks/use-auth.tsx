@@ -22,6 +22,7 @@ interface AuthContextType {
   signUp: (email: string, password: string, name: string, role: 'buyer' | 'seller') => Promise<void>;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
+  lastActivityTime: number;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -30,29 +31,43 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [lastActivityTime, setLastActivityTime] = useState<number>(Date.now());
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      setFirebaseUser(firebaseUser);
-      
-      if (firebaseUser) {
-        // Fetch user data from Firestore
-        const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
-        if (userDoc.exists()) {
-          setUser(userDoc.data() as User);
-        }
-      } else {
-        setUser(null);
-      }
-      
-      setLoading(false);
-    });
+  const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+    setFirebaseUser(firebaseUser);
 
-    return unsubscribe;
-  }, []);
+    if (!firebaseUser) {
+      setUser(null);
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const ref = doc(db, "users", firebaseUser.uid);
+      const snap = await getDoc(ref);
+
+      if (snap.exists()) {
+        setUser(snap.data() as User);
+      } else {
+        setUser(null); // first login / no profile yet
+      }
+    } catch (error) {
+      console.error("Failed to fetch user doc:", error);
+      setUser(null);
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  return () => unsubscribe();
+}, []);
+
+    
 
   const signIn = async (email: string, password: string) => {
     await signInWithEmailAndPassword(auth, email, password);
+    setLastActivityTime(Date.now());
   };
 
   const signUp = async (email: string, password: string, name: string, role: 'buyer' | 'seller') => {
@@ -101,7 +116,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, firebaseUser, loading, signIn, signUp, signInWithGoogle, signOut }}>
+    <AuthContext.Provider value={{ user, firebaseUser, loading, signIn, signUp, signInWithGoogle, signOut, lastActivityTime }}>
       {children}
     </AuthContext.Provider>
   );
