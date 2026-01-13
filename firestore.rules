@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Rules for Users Collection
+    match /users/{userId} {
+      // Anyone can read user profiles
+      allow read: if true;
+      // Users can only edit THEIR OWN profile
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 2. Rules for Products (The "Sell Item" feature)
+    match /products/{productId} {
+      // Anyone can see products (Public)
+      allow read: if true;
+      
+      // Only logged-in users can Create a listing
+      allow create: if request.auth != null;
+      
+      // CRITICAL SECURITY RULE:
+      // Only the "Seller" (Owner) can Update or Delete the item.
+      allow update, delete: if request.auth != null && request.auth.uid == resource.data.sellerId;
+    }
+  }
+}

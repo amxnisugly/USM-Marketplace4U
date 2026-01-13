@@ -36,18 +36,8 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { productSchema } from '@/lib/schemas';
 
-const productSchema = z.object({
-  name: z.string().min(3, 'Product name is required'),
-  price: z.coerce.number().min(0, 'Price must be a positive number'),
-  category: z.enum(['Clothes', 'Gadgets', 'Books', 'Furniture', 'Other'], {
-    required_error: 'You need to select a category.',
-  }),
-  condition: z.enum(['New', 'Like New', 'Good', 'Fair'], {
-    required_error: 'You need to select a condition.',
-  }),
-  description: z.string().min(10, 'Description must be at least 10 characters'),
-});
 
 type ProductFormValues = z.infer<typeof productSchema>;
 
@@ -60,6 +50,17 @@ export default function NewProductPage() {
   const [imagePreview, setImagePreview] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+
+  const form = useForm<ProductFormValues>({
+    resolver: zodResolver(productSchema),
+    defaultValues: {
+      name: '',
+      price: 0,
+      description: '',
+      category: undefined,
+      condition: undefined,
+    },
+  });
 
   // Check auth and role
   useEffect(() => {
@@ -124,16 +125,16 @@ export default function NewProductPage() {
     }
   };
 
-  const form = useForm<ProductFormValues>({
-    resolver: zodResolver(productSchema),
-    defaultValues: {
-      name: '',
-      price: 0,
-      description: '',
-      category: undefined,
-      condition: undefined,
-    },
-  });
+  // const form = useForm<ProductFormValues>({
+  //   resolver: zodResolver(productSchema),
+  //   defaultValues: {
+  //     name: '',
+  //     price: 0,
+  //     description: '',
+  //     category: undefined,
+  //     condition: undefined,
+  //   },
+  // });
 
   const handleGenerateDescription = async () => {
     if (!aiPrompt) {

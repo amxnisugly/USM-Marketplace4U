@@ -17,6 +17,14 @@ export async function getUserById(userId: string): Promise<User | null> {
   return userDoc.exists() ? { ...userDoc.data(), id: userDoc.id } as User : null;
 }
 
+export async function getUserByEmail(email: string): Promise<User | null> {
+  const usersCol = collection(db, 'users');
+  const q = query(usersCol, where('email', '==', email));
+  const userSnapshot = await getDocs(q);
+  return userSnapshot.docs.length > 0 ? { ...userSnapshot.docs[0].data(), id: userSnapshot.docs[0].id } as User : null;
+}
+
+
 // Products
 export async function getProducts(): Promise<Product[]> {
   try {

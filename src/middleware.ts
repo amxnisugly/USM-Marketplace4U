@@ -1,4 +1,5 @@
-import { withAuth } from 'next-auth/middleware';
+
+import { withAuth, NextRequestWithAuth } from 'next-auth/middleware';
 import { NextRequest, NextResponse } from 'next/server';
 
 /**
@@ -6,7 +7,7 @@ import { NextRequest, NextResponse } from 'next/server';
  * Protects authenticated routes, enforces role-based access, adds security headers
  */
 export const middleware = withAuth(
-  function middleware(request: NextRequest) {
+  function middleware(request: NextRequestWithAuth) {
     const token = request.nextauth.token;
     const pathname = request.nextUrl.pathname;
 
@@ -40,10 +41,16 @@ export const middleware = withAuth(
     // Enforce HTTPS connections (HSTS - 1 year max-age)
     response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     
-    // Content Security Policy: Prevent XSS & injection attacks
+    // // Content Security Policy: Prevent XSS & injection attacks
+    // response.headers.set(
+    //   'Content-Security-Policy',
+    //   "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'"
+    // );
+
+    // Content Security Policy: Allow connections to Google/Firebase
     response.headers.set(
       'Content-Security-Policy',
-      "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'"
+      "default-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.cloudfunctions.net; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com"
     );
     
     // Control referrer information to prevent leakage
